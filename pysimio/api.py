@@ -35,6 +35,13 @@ from pysimio.classes import (
     TransporterUsageRecord,
 )
 
+def _validatePaging(page, pageSize):
+    # Portal returns 400 when page is sent without page_size. Fail here, outside the
+    # methods' catch-all handlers, so the caller gets an error instead of None.
+    if page is not None and pageSize is None:
+        raise ValueError("pageSize is required when page is specified")
+
+
 class pySimio():
     def __init__(self, 
                  baseURL: str
@@ -506,6 +513,7 @@ class pySimio():
                   filter: str = None,
                   columns: list = None
                   ):
+        _validatePaging(page, pageSize)
         try:
             params = []
             if runId is not None:
@@ -717,6 +725,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -741,6 +750,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -765,6 +775,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -789,6 +800,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -813,6 +825,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -837,6 +850,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -861,6 +875,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -885,6 +900,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -909,6 +925,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -933,6 +950,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -957,6 +975,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -981,6 +1000,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -1005,6 +1025,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -1029,6 +1050,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
@@ -1053,6 +1075,7 @@ class pySimio():
                   page: int = None,
                   pageSize: int = None
                 ): 
+        _validatePaging(page, pageSize)
         try:
             params = []
             params.append(('run_id', runId))
