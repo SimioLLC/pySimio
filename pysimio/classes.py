@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from dataclasses import dataclass, asdict
 from typing import Any
 from enum import Enum
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 @dataclass
 class SimioDataClass:
@@ -180,6 +180,29 @@ class SimioExperiment(BaseModel):
     hasExperimentRuns: bool | None = None
     hasPlanRuns: bool | None = None
 
+class ModelControlType(str, Enum):
+    Other = "Other"
+    Integer = "Integer"
+    Real = "Real"
+    Boolean = "Boolean"
+    Enum = "Enum"
+    List = "List"
+    DateTime = "DateTime"
+    Color = "Color"
+
+class ModelControl(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    name: str
+    displayName: str | None = None
+    category: str | None = None
+    # A plain string keeps control types added by newer portals from failing validation
+    type: ModelControlType | str = Field(default=ModelControlType.Other, union_mode="left_to_right")
+    propertyType: str | None = None
+    defaultValue: str | None = None
+    modelValue: str | None = None
+    valueSelections: list[str] | None = None
+
 class SimioModel(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
@@ -191,6 +214,8 @@ class SimioModel(BaseModel):
     projectUploadDateTime: str | None = None
     projectSavedDate: str | None = None
     projectSavedInVersion: str | None = None
+    # None when the portal predates experiment controls on models
+    experimentControls: list[ModelControl] | None = None
 
 
 class TableColumnForeignKeySchema(BaseModel):

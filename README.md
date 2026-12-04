@@ -121,6 +121,17 @@ class SimioModel(BaseModel):
     projectUploadDateTime: str | None = None
     projectSavedDate: str | None = None
     projectSavedInVersion: str | None = None
+    experimentControls: list[ModelControl] | None = None  # None on portals that don't report controls
+
+class ModelControl(BaseModel):
+    name: str
+    displayName: str | None = None
+    category: str | None = None
+    type: ModelControlType | str  # Other, Integer, Real, Boolean, Enum, List, DateTime, Color
+    propertyType: str | None = None
+    defaultValue: str | None = None
+    modelValue: str | None = None
+    valueSelections: list[str] | None = None
 
 ```
 
